@@ -946,3 +946,130 @@ ErrorHandler:
     Resume ExitSub
 End Function
 
+//////////////////////////////
+RR
+//////////////////////////////
+
+Public Function populateSME()
+
+    Dim db As DAO.Database
+    Dim tbl As DAO.TableDef
+    Dim fld As DAO.Field
+    Dim flag As Integer
+    
+    Set db = CurrentDb
+    Set tblSource = db.TableDefs("SME RM")
+    
+    On Error Resume Next
+    
+    Dim strField As String
+    Dim prevField As String
+    Dim tmpStrField As String
+    Dim tmpUpdate As String
+    Dim fldNew As Object
+    
+    Set tblResumen = db.TableDefs("Resumen_SME")
+         
+    flag = 1
+    
+    Dim pbar As Form_Progress_Bar
+    Set pbar = New Form_Progress_Bar
+    Dim asd As Integer
+    asd = 0
+    pbar.init (tblResumen.Fields.Count), PBarMode_Percent, "Hey, I'm working!"
+    
+    'Read n columns
+    For Each fld In tblSource.Fields
+        asd = asd + 1
+        pbar.CurrentProgress = asd
+        
+        If flag < 8 Then
+            'fld.Name = CStr(n)
+            flag = flag + 1
+            prevField = fld.Name
+            Debug.Print fld.Name
+        Else
+            strField = "RR " & fld.Name
+            Set fldNew = tblResumen.CreateField(strField, dbLong)
+            tblResumen.Fields.Append fldNew
+            Debug.Print fld.Name & "-" & prevField
+'            'Run Query
+            tmpUpdate = "UPDATE Resumen_SME" & _
+                        " LEFT JOIN [SME RM]" & _
+                        " ON Resumen_SME.[Rut Cliente] = [SME RM].[Rut Cliente] AND Resumen_SME.[Producto] = [SME RM].[Producto]" & _
+                        " SET Resumen_SME.[" & strField & "] = [SME RM].[" & fld.Name & "] - [SME RM].[" & prevField & "]" & _
+                        " WHERE Resumen_SME.[Rut Cliente] = [SME RM].[Rut Cliente] AND Resumen_SME.[Producto] = [SME RM].[Producto];"
+            db.Execute tmpUpdate
+        End If
+        prevField = fld.Name
+    Next fld
+    
+    Set fld = Nothing
+    Set tbl = Nothing
+    Set db = Nothing
+    Set pbar = Nothing
+End Function
+
+Public Function populateCanales()
+
+    Dim db As DAO.Database
+    Dim tbl As DAO.TableDef
+    Dim fld As DAO.Field
+    Dim flag As Integer
+    
+    Set db = CurrentDb
+    Set tblSource = db.TableDefs("Canales")
+    
+    On Error Resume Next
+    
+    Dim strField As String
+    Dim prevField As String
+    Dim tmpStrField As String
+    Dim tmpUpdate As String
+
+    Dim fldNew As Object
+    
+    Set tblResumen = db.TableDefs("Resumen_Canales")
+         
+    flag = 1
+    
+    Dim pbar As Form_Progress_Bar
+    Set pbar = New Form_Progress_Bar
+    Dim asd As Integer
+    asd = 0
+    pbar.init (tblResumen.Fields.Count), PBarMode_Percent, "Hey, I'm still working!"
+    
+    'Read n columns
+    For Each fld In tblSource.Fields
+    
+        asd = asd + 1
+        pbar.CurrentProgress = asd
+
+        If flag < 8 Then
+            'fld.Name = CStr(n)
+            flag = flag + 1
+            prevField = fld.Name
+            Debug.Print fld.Name
+        Else
+            strField = "RR " & fld.Name
+            Set fldNew = tblResumen.CreateField(strField, dbLong)
+            tblResumen.Fields.Append fldNew
+            Debug.Print fld.Name & "-" & prevField
+'            'Run Query
+            tmpUpdate = "UPDATE Resumen_Canales" & _
+                        " LEFT JOIN [Canales]" & _
+                        " ON Resumen_Canales.[Rut Cliente] = [Canales].[Rut Cliente] AND Resumen_Canales.[Producto] = [Canales].[Producto]" & _
+                        " SET Resumen_Canales.[" & strField & "] = [Canales].[" & fld.Name & "] - [Canales].[" & prevField & "]" & _
+                        " WHERE Resumen_Canales.[Rut Cliente] = [Canales].[Rut Cliente] AND Resumen_Canales.[Producto] = [Canales].[Producto];"
+            db.Execute tmpUpdate
+        End If
+        prevField = fld.Name
+    Next fld
+    
+    Set fld = Nothing
+    Set tbl = Nothing
+    Set db = Nothing
+    Set pbar = Nothing
+End Function
+
+
