@@ -540,47 +540,48 @@ Modulos
 
 ++++++++++++++++++++++++++++++++++++++
 
-Option Compare Database
+        Option Compare Database
 
-Public Function runQueries()
-On Error Resume Next
+        Public Function runQueries()
+        On Error Resume Next
 
-    Dim ws As Workspace
-    Dim db As DAO.Database
-    Dim strSQL As String
+        Dim ws As Workspace
+        Dim db As DAO.Database
+        Dim strSQL As String
     
-    Set ws = DBEngine.Workspaces(0)
-    Set db = ws.Databases(0)
+        Set ws = DBEngine.Workspaces(0)
+        Set db = ws.Databases(0)
 
-On Error GoTo Proc_Err
-    'start a transaction to ensure all updates are run or rolled back
-    ws.BeginTrans
+	On Error GoTo Proc_Err
+		'start a transaction to ensure all updates are run or rolled back
+		ws.BeginTrans
 
-    '1st statement
-    strSQL = "ALTER TABLE Ventas ADD Team Text"
-    db.Execute strSQL, dbFailOnError
-    
-    '2nd statement
-    strSQL = "ALTER TABLE Consultas ADD Team Text"
-    db.Execute strSQL, dbFailOnError
-    
-    'commit all changes
-    ws.CommitTrans
-    
-    'Add values from queries
-    DoCmd.OpenQuery "Ventas Team", , acReadOnly
-    DoCmd.OpenQuery "Consultas Team", , acReadOnly
+		'1st statement
+		strSQL = "ALTER TABLE Ventas ADD Team Text"
+		db.Execute strSQL, dbFailOnError
+		
+		'2nd statement
+		strSQL = "ALTER TABLE Consultas ADD Team Text"
+		db.Execute strSQL, dbFailOnError
+		
+		'commit all changes
+		ws.CommitTrans
+		
+		'Add values from queries
+		DoCmd.OpenQuery "Ventas Team", , acReadOnly
+		DoCmd.OpenQuery "Consultas Team", , acReadOnly
 
-Proc_Exit:
-  Set ws = Nothing
-  Set db = Nothing
-  Exit Function
+	Proc_Exit:
+	  Set ws = Nothing
+	  Set db = Nothing
+	  Exit Function
 
-Proc_Err:
-  ws.Rollback
-  MsgBox "Error updating: " & Err.Description
-  Resume Proc_Exit
-End Function
+	Proc_Err:
+	  ws.Rollback
+	  MsgBox "Error updating: " & Err.Description
+	  Resume Proc_Exit
+	End Function
+
 
 ///////////////////////
 ///////////////////////
@@ -596,21 +597,21 @@ Retencion
 ///////////////////////
 ///////////////////////
 
-Option Compare Database
+	Option Compare Database
 
-Private Sub Delete_Click()
-    DoCmd.RunSQL "DELETE * FROM Ultima_Fact"
-    DoCmd.RunSQL "DELETE * FROM Churn_Resumen"
-End Sub
+	Private Sub Delete_Click()
+		DoCmd.RunSQL "DELETE * FROM Ultima_Fact"
+		DoCmd.RunSQL "DELETE * FROM Churn_Resumen"
+	End Sub
 
-Private Sub Filter_Click()
-    MsgBox ("Esta operación puede tardar unos segundos... acepte para continuar")
-    Call Looping
-    Call Looping_Op
-End Sub
+	Private Sub Filter_Click()
+		MsgBox ("Esta operación puede tardar unos segundos... acepte para continuar")
+		Call Looping
+		Call Looping_Op
+	End Sub
 
-Private Sub Form_Current()
-End Sub
+	Private Sub Form_Current()
+	End Sub
 
 ///////////////////////
 Modulos
@@ -633,90 +634,90 @@ Modulos
 	End Sub
 
 +++++++++++++++++++++++++++
-Option Compare Database
+	Option Compare Database
 
-Public Function decode(x As Integer) As String
-    Dim res As String
-    Select Case x
-        Case 1
-            res = "octubre_anterior"
-        Case 2
-            res = "noviembre_anterior"
-        Case 3
-            res = "diciembre_anterior"
-        Case 4
-            res = "enero"
-        Case 5
-            res = "febrero"
-        Case 6
-            res = "marzo"
-        Case 7
-            res = "abril"
-        Case 8
-            res = "mayo"
-        Case 9
-            res = "junio"
-        Case 10
-            res = "julio"
-        Case 11
-            res = "agosto"
-        Case 12
-            res = "septiembre"
-        Case 13
-            res = "octubre"
-        Case 14
-            res = "noviembre"
-        Case 15
-            res = "diciembre"
-        Case -100
-            res = "-"
-    End Select
-    
-    decode = res
-    
-End Function
+	Public Function decode(x As Integer) As String
+		Dim res As String
+		Select Case x
+			Case 1
+				res = "octubre_anterior"
+			Case 2
+				res = "noviembre_anterior"
+			Case 3
+				res = "diciembre_anterior"
+			Case 4
+				res = "enero"
+			Case 5
+				res = "febrero"
+			Case 6
+				res = "marzo"
+			Case 7
+				res = "abril"
+			Case 8
+				res = "mayo"
+			Case 9
+				res = "junio"
+			Case 10
+				res = "julio"
+			Case 11
+				res = "agosto"
+			Case 12
+				res = "septiembre"
+			Case 13
+				res = "octubre"
+			Case 14
+				res = "noviembre"
+			Case 15
+				res = "diciembre"
+			Case -100
+				res = "-"
+		End Select
+		
+		decode = res
+		
+	End Function
 
 
-Public Function encode(x As String) As Integer
-    Dim res As Integer
-    Select Case x
-        Case "octubre_anterior"
-            res = 1
-        Case "noviembre_anterior"
-            res = 2
-        Case "diciembre_anterior"
-            res = 3
-        Case "enero"
-            res = 4
-        Case "febrero"
-            res = 5
-        Case "marzo"
-            res = 6
-        Case "abril"
-            res = 7
-        Case "mayo"
-            res = 8
-        Case "junio"
-            res = 9
-        Case "julio"
-            res = 10
-        Case "agosto"
-            res = 11
-        Case "septiembre"
-            res = 12
-        Case "octubre"
-            res = 13
-        Case "noviembre"
-            res = 14
-        Case "diciembre"
-            res = 15
-        Case "-"
-            res = -100
-    End Select
-    
-    encode = res
-    
-End Function
+	Public Function encode(x As String) As Integer
+		Dim res As Integer
+		Select Case x
+			Case "octubre_anterior"
+				res = 1
+			Case "noviembre_anterior"
+				res = 2
+			Case "diciembre_anterior"
+				res = 3
+			Case "enero"
+				res = 4
+			Case "febrero"
+				res = 5
+			Case "marzo"
+				res = 6
+			Case "abril"
+				res = 7
+			Case "mayo"
+				res = 8
+			Case "junio"
+				res = 9
+			Case "julio"
+				res = 10
+			Case "agosto"
+				res = 11
+			Case "septiembre"
+				res = 12
+			Case "octubre"
+				res = 13
+			Case "noviembre"
+				res = 14
+			Case "diciembre"
+				res = 15
+			Case "-"
+				res = -100
+		End Select
+		
+		encode = res
+		
+	End Function
 
 +++++++++++++++++++++++
 
