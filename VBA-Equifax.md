@@ -1,96 +1,97 @@
 Churn Moroso
 
-Option Compare Database
+	Option Compare Database
 
-Private Sub Delete_Click()
-    DoCmd.RunSQL "DELETE * FROM Churn"
-End Sub
+	Private Sub Delete_Click()
+		DoCmd.RunSQL "DELETE * FROM Churn"
+	End Sub
 
-Private Sub Form_Current()
-End Sub
+	Private Sub Form_Current()
+	End Sub
 
-Private Sub Populate_Click()
-    DoCmd.OpenQuery "Append", , acReadOnly
-    Call Looping
-    Call Looping_Op
-    DoCmd.OpenTable "Churn", , acReadOnly
-End Sub
+	Private Sub Populate_Click()
+		DoCmd.OpenQuery "Append", , acReadOnly
+		Call Looping
+		Call Looping_Op
+		DoCmd.OpenTable "Churn", , acReadOnly
+	End Sub
 
-Private Sub View_Click()
-    DoCmd.OpenQuery "Churn Query", , acReadOnly
-    DoCmd.OpenQuery "Total Mensual", , acReadOnly
-    DoCmd.OpenQuery "Churn_Resumen", , acReadOnly
-End Sub
+	Private Sub View_Click()
+		DoCmd.OpenQuery "Churn Query", , acReadOnly
+		DoCmd.OpenQuery "Total Mensual", , acReadOnly
+		DoCmd.OpenQuery "Churn_Resumen", , acReadOnly
+	End Sub
 
-Option Compare Database
-Option Explicit
- 
-' ***************************************************************
-' * Class: Form_ProgressBar *
-' * Popup progress bar *
-' * *
-' * Author: Christopher J. McClellan *
-' * Published under Creative Commons Attribution-Share Alike *
-' * http://creativecommons.org/licenses/by-sa/3.0/ *
-' * You are free to change, distribute, and pretty much do *
-' * whatever you like with the code, but you must give credit *
-' * to the original author and publish any derivitive of this *
-' * code under the same license. *
-' ***************************************************************
-Private Const MaxBoxWidth As Long = 7200 'maximun boxProgress width
- 
-Public Enum ePBarModeType
- PBarMode_Percent = 0
- PBarMode_Executing = 1
-End Enum
- 
-Private mMode As ePBarModeType
-Private mCurrentProgress As Long
-Private mSteps As Long
- 
-Public Property Get PercentComplete() As Double
-'read only
- PercentComplete = mCurrentProgress / mSteps * 100
-End Property
- 
-Public Property Let Mode(PBarMode As ePBarModeType)
- mMode = PBarMode
-End Property
- 
-Public Property Get Mode() As ePBarModeType
- Mode = mMode
-End Property
- 
-Public Property Let CurrentProgress(lng As Long)
-' Updating the CurrentProgress property updates the status of the Progress Bar
- 
- mCurrentProgress = lng
- ' boxProgress.Width = a percentage of maximum box width
- Me.boxProgress.Width = (mCurrentProgress / mSteps) * MaxBoxWidth
- Me.Repaint
- DoEvents
-End Property
- 
-Public Property Get CurrentProgress() As Long
-' current step of process
- CurrentProgress = mCurrentProgress
-End Property
- 
-Property Let steps(lng As Long)
-' total number of steps to process
- mSteps = lng
-End Property
- 
-Public Sub init(steps As Long, Mode As ePBarModeType, Optional strCaption As String = "Loading...")
-' initializes values for progress bar
- 
-Me.Mode = Mode
- Me.Caption = strCaption
- mCurrentProgress = 0
- mSteps = steps
- Me.boxProgress.Width = 0
- Me.Visible = True
-End Sub
+	Option Compare Database
+	Option Explicit
+	 
+	' ***************************************************************
+	' * Class: Form_ProgressBar *
+	' * Popup progress bar *
+	' * *
+	' * Author: Christopher J. McClellan *
+	' * Published under Creative Commons Attribution-Share Alike *
+	' * http://creativecommons.org/licenses/by-sa/3.0/ *
+	' * You are free to change, distribute, and pretty much do *
+	' * whatever you like with the code, but you must give credit *
+	' * to the original author and publish any derivitive of this *
+	' * code under the same license. *
+	' ***************************************************************
+	Private Const MaxBoxWidth As Long = 7200 'maximun boxProgress width
+	 
+	Public Enum ePBarModeType
+	 PBarMode_Percent = 0
+	 PBarMode_Executing = 1
+	End Enum
+	 
+	Private mMode As ePBarModeType
+	Private mCurrentProgress As Long
+	Private mSteps As Long
+	 
+	Public Property Get PercentComplete() As Double
+	'read only
+	 PercentComplete = mCurrentProgress / mSteps * 100
+	End Property
+	 
+	Public Property Let Mode(PBarMode As ePBarModeType)
+	 mMode = PBarMode
+	End Property
+	 
+	Public Property Get Mode() As ePBarModeType
+	 Mode = mMode
+	End Property
+	 
+	Public Property Let CurrentProgress(lng As Long)
+	' Updating the CurrentProgress property updates the status of the Progress Bar
+	 
+	 mCurrentProgress = lng
+	 ' boxProgress.Width = a percentage of maximum box width
+	 Me.boxProgress.Width = (mCurrentProgress / mSteps) * MaxBoxWidth
+	 Me.Repaint
+	 DoEvents
+	End Property
+	 
+	Public Property Get CurrentProgress() As Long
+	' current step of process
+	 CurrentProgress = mCurrentProgress
+	End Property
+	 
+	Property Let steps(lng As Long)
+	' total number of steps to process
+	 mSteps = lng
+	End Property
+	 
+	Public Sub init(steps As Long, Mode As ePBarModeType, Optional strCaption As String = "Loading...")
+	' initializes values for progress bar
+	 
+	Me.Mode = Mode
+	 Me.Caption = strCaption
+	 mCurrentProgress = 0
+	 mSteps = steps
+	 Me.boxProgress.Width = 0
+	 Me.Visible = True
+	End Sub
+
 
 //////////////////////////
 Modulos
